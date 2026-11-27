@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dari Lapangan Latihan ke Layar Browser: Membangun Web Edukasi Sandi Pramuka & Semaphore | Zainuddin M. Zakiy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        scout: {
+                            50: '#fdf8f3',
+                            100: '#faeee1',
+                            500: '#9c5a25',
+                            700: '#6b3a14',
+                            900: '#3d1f09',
+                        },
+                        terminal: '#00ff41'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0b0f19;
+            color: #e2e8f0;
+        }
+        .prose-custom p {
+            margin-bottom: 1.35rem;
+            line-height: 1.85;
+            color: #cbd5e1;
+            font-size: 1.0625rem;
+        }
+        .prose-custom h2 {
+            color: #f8fafc;
+            font-weight: 700;
+            font-size: 1.65rem;
+            margin-top: 2.75rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+        .prose-custom h3 {
+            color: #f1f5f9;
+            font-weight: 600;
+            font-size: 1.25rem;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+        }
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+    <!-- Reading Progress Bar -->
+    <div id="progress-bar" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-amber-500 via-orange-500 to-emerald-400 z-50 transition-all duration-150" style="width: 0%;"></div>
+
+    <!-- Top Navigation -->
+    <nav class="sticky top-0 z-40 glass-card border-b border-slate-800/80">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 font-bold text-slate-100 tracking-tight">
+                <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-600 to-amber-800 flex items-center justify-center text-white font-mono text-sm shadow-lg shadow-amber-900/30">
+                    </>
+                </span>
+                <span>bang-jekk<span class="text-amber-500">.dev</span></span>
+            </a>
+            <div class="flex items-center gap-4 text-sm text-slate-400">
+                <a href="#cerita" class="hover:text-amber-400 transition hidden sm:inline">Cerita</a>
+                <a href="#arsitektur" class="hover:text-amber-400 transition hidden sm:inline">Kode & Logika</a>
+                <a href="#demo-interaktif" class="px-3 py-1.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30 hover:bg-amber-500/20 transition font-medium">
+                    Coba Simulator
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero / Article Header -->
+    <header class="relative overflow-hidden pt-12 pb-10 sm:pt-16 sm:pb-14 border-b border-slate-800/70">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-900/20 via-slate-950/0 to-transparent pointer-events-none"></div>
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 relative">
+            <div class="flex flex-wrap items-center gap-2 mb-5">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-amber-500/15 text-amber-400 border border-amber-500/25">
+                    Learning in Public
+                </span>
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-800/90 text-slate-300 border border-slate-700">
+                    Web Development
+                </span>
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    EdTech & Kepramukaan
+                </span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.18] mb-6">
+                Dari Lapangan Latihan ke Layar Browser: Kisah Membangun Web Edukasi Interaktif Sandi Pramuka & Semaphore
+            </h1>
+
+            <p class="text-lg sm:text-xl text-slate-400 leading-relaxed mb-8">
+                Bagaimana keresahan seorang Pembina Pramuka saat melatih materi sandi dan isyarat bertransformasi menjadi proyek eksperimen <span class="text-slate-200 font-medium">HTML, Tailwind CSS, dan Vanilla JavaScript</span> tanpa bergantung pada framework berat.
+            </p>
+
+            <!-- Author Metadata Card -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl glass-card">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-amber-600 to-orange-500 flex items-center justify-center text-white font-bold text-lg shadow-md">
+                        ZM
+                    </div>
+                    <div>
+                        <div class="font-bold text-slate-100">Zainuddin Muhammad Zakiy</div>
+                        <div class="text-xs sm:text-sm text-slate-400">
+                            Mahasiswa Teknik Informatika (NIM: <span class="font-mono text-slate-300">23552011173</span>) • UTB
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 text-xs text-slate-400 sm:text-right border-t sm:border-t-0 pt-3 sm:pt-0 border-slate-800">
+                    <div>
+                        <span class="block text-slate-500">Dipublikasikan</span>
+                        <span class="font-medium text-slate-300">27 November 2026</span>
+                    </div>
+                    <div class="h-6 w-px bg-slate-800"></div>
+                    <div>
+                        <span class="block text-slate-500">Waktu Baca</span>
+                        <span class="font-medium text-slate-300">6 Menit</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Article Body -->
+    <main class="max-w-3xl mx-auto px-4 sm:px-6 py-12 prose-custom">
+
+        <!-- Section 1 -->
+        <section id="cerita">
+            <p class="first-letter:text-5xl first-letter:font-extrabold first-letter:text-amber-500 first-letter:mr-3 first-letter:float-left">
+                Sore itu di lapangan latihan Gugus Depan, saya memperhatikan puluhan anggota Pramuka Penegak dan Penggalang sedang serius menunduk di atas buku saku masing-masing. Di tangan mereka ada secarik kertas berisi deretan huruf acak yang harus diterjemahkan menggunakan <strong>Sandi Kimia</strong>, <strong>Sandi Koordinat</strong>, dan <strong>Sandi Morse</strong>. Namun ada satu pola yang terus berulang setiap kali sesi latihan rutin maupun persiapan lomba berlangsung: waktu latihan habis hanya untuk mengecek manual satu per satu jawaban adik-adik binaan.
+            </p>
+
+            <p>
+                Sebagai mahasiswa Teknik Informatika di Universitas Teknologi Bandung sekaligus pembina Pramuka di lapangan, saya mulai berpikir: <em>"Kenapa materi kepramukaan yang sarat akan logika kriptografi klasik dan pengenalan pola ini masih diajarkan dengan cara yang sepenuhnya statis?"</em> Padahal, hampir setiap siswa sudah membawa ponsel pintar di saku mereka. Masalahnya bukan pada kurangnya minat belajar, melainkan ketiadaan media latihan yang interaktif, instan, dan bisa diakses tanpa harus menginstal aplikasi berukuran besar.
+            </p>
+
+            <blockquote class="my-8 p-5 rounded-xl bg-amber-950/25 border-l-4 border-amber-500 text-slate-200 italic">
+                "Belajar pemrograman terbaik bukan dimulai dari mencari proyek yang rumit, melainkan dari kepekaan melihat masalah nyata di lingkungan terdekat kita lalu menyelesaikannya dengan baris kode."
+            </blockquote>
+
+            <h2>1. Memetakan Masalah: Mengapa Media Konvensional Kurang Efektif?</h2>
+            <p>
+                Sebelum menyentuh satu baris kode pun, saya melakukan observasi kecil terhadap tiga kendala utama yang sering dihadapi peserta didik saat mempelajari materi kepramukaan berbasis sandi dan isyarat:
+            </p>
+
+            <div class="grid sm:grid-cols-3 gap-4 my-7 not-prose">
+                <div class="p-4 rounded-xl glass-card border-t-2 border-t-amber-500">
+                    <div class="text-amber-400 font-mono text-xs font-bold mb-1">01. VISUALISASI</div>
+                    <h4 class="font-bold text-slate-100 text-sm mb-2">Gambar Statis di Buku</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Posisi sudut bendera Semaphore sulit dibayangkan secara dinamis jika hanya dilihat dari ilustrasi cetak 2D.
+                    </p>
+                </div>
+                <div class="p-4 rounded-xl glass-card border-t-2 border-t-orange-500">
+                    <div class="text-orange-400 font-mono text-xs font-bold mb-1">02. UMPAN BALIK</div>
+                    <h4 class="font-bold text-slate-100 text-sm mb-2">Validasi Lambat</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Saat membuat soal Sandi AN, AZ, atau Morse secara mandiri, siswa tidak tahu apakah enkripsinya sudah tepat tanpa bertanya ke pembina.
+                    </p>
+                </div>
+                <div class="p-4 rounded-xl glass-card border-t-2 border-t-emerald-500">
+                    <div class="text-emerald-400 font-mono text-xs font-bold mb-1">03. DAYA INGAT</div>
+                    <h4 class="font-bold text-slate-100 text-sm mb-2">Hafalan Tanpa Konteks</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Materi SKU, sejarah kepanduan, dan teknik KIM (Kemampuan Indra Manusia) butuh latihan berulang dengan variasi soal acak.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2 -->
+        <section id="arsitektur">
+            <h2>2. Keputusan Teknis: Mengapa Memilih Single-File Web App?</h2>
+            <p>
+                Di bangku kuliah, kita sering diperkenalkan dengan berbagai arsitektur modern seperti React, Laravel, atau microservice. Namun untuk kebutuhan lapangan—di mana koneksi internet di lokasi perkemahan sering tidak stabil—saya mengambil pendekatan rekayasa yang pragmatis: membangun <strong>aplikasi web mandiri berbasis HTML5, Tailwind CSS, dan Vanilla JavaScript</strong>.
+            </p>
+
+            <p>
+                Keputusannya sederhana: seluruh logika penerjemah sandi, generator koordinat, hingga sistem skor kuis berjalan langsung di sisi klien (<em>client-side</em>). Begitu halaman dimuat sekali saja di browser ponsel siswa, aplikasi tetap berjalan mulus bahkan saat sinyal hilang sepenuhnya.
+            </p>
+
+            <h3>Menerjemahkan Logika Sandi ke Algoritma JavaScript</h3>
+            <p>
+                Bagian paling menarik dalam proses belajar ini adalah mengubah aturan sandi Pramuka menjadi struktur data dan algoritma yang bersih. Misalnya, pada <strong>Sandi AN</strong> (menggeser alfabet sejauh 13 karakter—dalam ilmu kriptografi dikenal sebagai algoritma <em>ROT13</em>) dan <strong>Sandi AZ</strong> (membalik urutan alfabet dari A ke Z), saya tidak perlu menulis puluhan blok <code>if-else</code>. Cukup memanfaatkan manipulasi kode ASCII karakter melalui <code>charCodeAt()</code> dan <code>String.fromCharCode()</code>.
+            </p>
+
+            <!-- Code Snippet Block -->
+            <div class="my-6 rounded-xl overflow-hidden border border-slate-800 bg-[#070a12] shadow-2xl">
+                <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900/90 border-b border-slate-800">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                        <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                        <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                        <span class="ml-2 text-xs font-mono text-slate-400">cipher-engine.js</span>
+                    </div>
+                    <span class="text-[11px] font-mono text-amber-400">Vanilla JS</span>
+                </div>
+                <pre class="p-4 text-xs sm:text-sm font-mono text-slate-300 overflow-x-auto leading-relaxed"><code><span class="text-slate-500">// Fungsi transformasi Sandi AN (ROT13) & Sandi AZ (Atbash Cipher)</span>
+<span class="text-purple-400">function</span> <span class="text-sky-400">transformSandi</span>(teks, jenis) {
+  <span class="text-purple-400">return</span> teks.toUpperCase().split(<span class="text-emerald-400">''</span>).map(<span class="text-orange-300">char</span> => {
+    <span class="text-purple-400">const</span> code = char.charCodeAt(<span class="text-amber-300">0</span>);
+    <span class="text-purple-400">if</span> (code < <span class="text-amber-300">65</span> || code > <span class="text-amber-300">90</span>) <span class="text-purple-400">return</span> char; <span class="text-slate-500">// Abaikan spasi & tanda baca</span>
+
+    <span class="text-purple-400">if</span> (jenis === <span class="text-emerald-400">'AN'</span>) {
+      <span class="text-purple-400">return</span> String.fromCharCode(((code - <span class="text-amber-300">65</span> + <span class="text-amber-300">13</span>) % <span class="text-amber-300">26</span>) + <span class="text-amber-300">65</span>);
+    }
+    <span class="text-purple-400">if</span> (jenis === <span class="text-emerald-400">'AZ'</span>) {
+      <span class="text-purple-400">return</span> String.fromCharCode(<span class="text-amber-300">90</span> - (code - <span class="text-amber-300">65</span>));
+    }
+  }).join(<span class="text-emerald-400">''</span>);
+}</code></pre>
+            </div>
+
+            <p>
+                Sementara itu, untuk <strong>Simulator Semaphore</strong>, saya mempelajari manipulasi <strong>SVG (Scalable Vector Graphics)</strong> dan rotasi sudut menggunakan CSS <code>transform: rotate()</code>. Setiap huruf dari A sampai Z dipetakan ke dalam pasangan sudut derajat lengan kiri dan lengan kanan (kelipatan 45 derajat). Ketika pengguna mengetikkan sebuah kata, JavaScript mengiterasi setiap huruf dengan jeda waktu (<code>setInterval</code> / <code>async-await</code>) sehingga karakter ilustrasi di layar memperagakan gerakan bendera Semaphore secara berurutan layaknya instruktur sungguhan.
+            </p>
+        </section>
+
+        <!-- Interactive Live Demo Section -->
+        <section id="demo-interaktif" class="my-12 not-prose">
+            <div class="rounded-2xl p-6 sm:p-8 bg-gradient-to-b from-slate-900 to-slate-950 border border-amber-500/30 shadow-2xl shadow-amber-950/20">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-amber-400 font-semibold">Live Interactive Widget</span>
+                        <h3 class="text-xl font-bold text-white mt-0.5">Mini Simulator Sandi Pramuka & Semaphore</h3>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                        Real-time Engine
+                    </span>
+                </div>
+                <p class="text-sm text-slate-400 mb-6">
+                    Ketik kata atau kalimat di bawah ini untuk melihat bagaimana algoritma memproses teks menjadi Sandi Morse, Sandi AN, Sandi AZ, dan peragaan posisi bendera Semaphore secara langsung.
+                </p>
+
+                <!-- Input Control -->
+                <div class="mb-6">
+                    <label for="scout-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                        Masukkan Teks Latihan (Contoh: SATYA DARMA PRAMUKA)
+                    </label>
+                    <input
+                        type="text"
+                        id="scout-input"
+                        value="PRAMUKA INDONESIA"
+                        maxlength="40"
+                        placeholder="Ketik pesan rahasia di sini..."
+                        class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-sm sm:text-base focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition"
+                    >
+                </div>
+
+                <!-- Output Grid -->
+                <div class="grid md:grid-cols-3 gap-4 mb-6">
+                    <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-mono text-amber-400 font-semibold">SANDI AN (ROT13)</span>
+                            <span class="text-[10px] text-slate-500">A ↔ N</span>
+                        </div>
+                        <div id="out-an" class="font-mono text-sm text-slate-100 break-words min-h-[2.5rem]">CEZNHXN VAQBARFVN</div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-mono text-orange-400 font-semibold">SANDI AZ (ATBASH)</span>
+                            <span class="text-[10px] text-slate-500">A ↔ Z</span>
+                        </div>
+                        <div id="out-az" class="font-mono text-sm text-slate-100 break-words min-h-[2.5rem]">KIZNFPZ RMWLMVHRZ</div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-mono text-emerald-400 font-semibold">SANDI KIMIA (UNSUR)</span>
+                            <span class="text-[10px] text-slate-500">Titik=Vokal, Strip=Konsonan</span>
+                        </div>
+                        <div id="out-kimia" class="font-mono text-xs text-emerald-300 break-words min-h-[2.5rem]">-.. / .-. / .- / -- / ..- / -.- / .-</div>
+                    </div>
+                </div>
+
+                <!-- Morse & Semaphore Visualizer -->
+                <div class="grid sm:grid-cols-12 gap-4 items-center p-4 rounded-xl bg-slate-950 border border-slate-800">
+                    <!-- SVG Semaphore Figure -->
+                    <div class="sm:col-span-4 flex flex-col items-center justify-center p-3 rounded-lg bg-slate-900/70 border border-slate-800/80">
+                        <svg id="semaphore-svg" viewBox="0 0 160 160" class="w-32 h-32">
+                            <!-- Grid guide -->
+                            <circle cx="80" cy="75" r="52" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3"/>
+                            <!-- Head & Body -->
+                            <circle cx="80" cy="48" r="10" fill="#e2e8f0"/>
+                            <rect x="71" y="61" width="18" height="36" rx="6" fill="#9c5a25"/>
+                            <!-- Legs -->
+                            <line x1="75" y1="97" x2="73" y2="132" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+                            <line x1="85" y1="97" x2="87" y2="132" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+                            <!-- Left Arm (Viewer's Right) -->
+                            <g id="arm-left" style="transform-origin: 88px 66px; transition: transform 0.35s ease;">
+                                <line x1="88" y1="66" x2="88" y2="112" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
+                                <polygon points="88,96 104,96 104,112 88,112" fill="#ef4444"/>
+                                <polygon points="88,96 104,112 88,112" fill="#facc15"/>
+                            </g>
+                            <!-- Right Arm (Viewer's Left) -->
+                            <g id="arm-right" style="transform-origin: 72px 66px; transition: transform 0.35s ease;">
+                                <line x1="72" y1="66" x2="72" y2="112" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
+                                <polygon points="72,96 56,96 56,112 72,112" fill="#ef4444"/>
+                                <polygon points="72,96 56,112 72,112" fill="#facc15"/>
+                            </g>
+                        </svg>
+                        <div class="mt-2 text-center">
+                            <span class="text-xs text-slate-400">Huruf Aktif: </span>
+                            <span id="sem-char" class="font-mono font-bold text-amber-400 text-base">P</span>
+                        </div>
+                        <button id="play-sem-btn" type="button" class="mt-2 px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold transition cursor-pointer">
+                            Putar Animasi Kata
+                        </button>
+                    </div>
+
+                    <!-- Morse Output -->
+                    <div class="sm:col-span-8">
+                        <div class="text-xs font-mono text-sky-400 font-semibold mb-2">KODE MORSE INTERNASIONAL</div>
+                        <div id="out-morse" class="p-3.5 rounded-lg bg-slate-900/90 border border-slate-800 font-mono text-base tracking-widest text-sky-300 break-words leading-relaxed">
+                            .--. .-. .- -- ..- -.- .- / .. -. -.. --- -. . ... .. .-
+                        </div>
+                        <p class="text-xs text-slate-500 mt-2.5">
+                            *Tip: Klik <strong class="text-slate-300">"Putar Animasi Kata"</strong> untuk melihat simulasi peragaan Semaphore huruf demi huruf sesuai input Anda.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3 -->
+        <section>
+            <h2>3. Tantangan Teknis & Pelajaran yang Dipetik</h2>
+            <p>
+                Proses pengembangan ini tidak selalu berjalan mulus di percobaan pertama. Ada beberapa tantangan nyata yang justru memperdalam pemahaman saya terhadap konsep dasar rekayasa perangkat lunak:
+            </p>
+
+            <ul class="space-y-4 my-6 list-disc pl-5 text-slate-300">
+                <li>
+                    <strong>State Management Tanpa Framework:</strong> Ketika menggabungkan beberapa modul sekaligus—mulai dari <em>Sandi Kimia</em>, <em>Sandi Jam</em>, <em>Sandi Koordinat</em>, hingga modul pelatihan daya ingat visual (<em>SISTEM KIM</em>)—saya belajar pentingnya memisahkan fungsi logika (<em>pure functions</em>) dengan fungsi manipulasi tampilan DOM agar kode tidak berantakan (<em>spaghetti code</em>).
+                </li>
+                <li>
+                    <strong>Desain Responsif untuk Layar Ponsel:</strong> Mayoritas anggota Pramuka mengakses web melalui layar smartphone berukuran kecil di luar ruangan dengan cahaya matahari terang. Pemilihan kontras warna yang tajam serta ukuran tombol yang ramah sentuhan jari (<em>touch-friendly</em>) menjadi krusial.
+                </li>
+                <li>
+                    <strong>Pengujian Langsung Bersama Pengguna Nyata:</strong> Menguji aplikasi di depan peserta didik memberikan umpan balik yang jujur. Fitur-fitur seperti tombol salin cepat (<em>copy-to-clipboard</em>) dan pembatas antar-kata pada sandi Morse lahir langsung dari masukan siswa saat sesi latihan.
+                </li>
+            </ul>
+
+            <h2>4. Refleksi Akhir</h2>
+            <p>
+                Membangun web edukasi interaktif untuk latihan kepramukaan membuktikan bahwa ilmu Teknik Informatika memiliki ruang kolaborasi yang sangat luas. Nilai-nilai Tri Satya dan Dasa Darma tentang kecakapan, ketelitian, dan pengabdian ternyata sangat selaras dengan budaya rekayasa perangkat lunak modern.
+            </p>
+            <p>
+                Mendokumentasikan proses belajar ini secara terbuka—mulai dari merancang struktur data kamus sandi, menyusun antarmuka interaktif, hingga men-<em>deploy</em> repositori ke GitHub—menjadi pengingat bagi diri saya sendiri bahwa teknologi terbaik adalah teknologi yang mampu menjembatani tradisi belajar menuju pengalaman yang lebih hidup dan bermakna.
+            </p>
+        </section>
+
+        <!-- Tags & Share Footer -->
+        <div class="mt-12 pt-8 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4 not-prose">
+            <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-md text-xs font-mono bg-slate-900 text-slate-400 border border-slate-800">#TeknikInformatikaUTB</span>
+                <span class="px-3 py-1 rounded-md text-xs font-mono bg-slate-900 text-slate-400 border border-slate-800">#LearningInPublic</span>
+                <span class="px-3 py-1 rounded-md text-xs font-mono bg-slate-900 text-slate-400 border border-slate-800">#PramukaDigital</span>
+                <span class="px-3 py-1 rounded-md text-xs font-mono bg-slate-900 text-slate-400 border border-slate-800">#JavaScript</span>
+            </div>
+            <a href="https://github.com/bang-jekk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition border border-slate-700">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                GitHub @bang-jekk
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 py-8 text-center text-xs text-slate-500">
+        <div class="max-w-4xl mx-auto px-4">
+            <p class="mb-1 text-slate-400 font-medium">
+                Ditulis oleh Zainuddin Muhammad Zakiy (23552011173) — Teknik Informatika, Universitas Teknologi Bandung
+            </p>
+            <p>Tugas UTS: Personal Branding & Dokumentasi Teknis (Learning in Public) • 2026</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Script -->
+    <script>
+        // 1. Reading Progress Bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+            document.getElementById('progress-bar').style.width = scrolled + '%';
+        });
+
+        // 2. Cipher & Morse Dictionary
+        const MORSE_MAP = {
+            'A': '.-', 'B': '-...', 'C': '-.-.', 'D': '-..', 'E': '.', 'F': '..-.',
+            'G': '--.', 'H': '....', 'I': '..', 'J': '.---', 'K': '-.-', 'L': '.-..',
+            'M': '--', 'N': '-.', 'O': '---', 'P': '.--.', 'Q': '--.-', 'R': '.-.',
+            'S': '...', 'T': '-', 'U': '..-', 'V': '...-', 'W': '.--', 'X': '-..-',
+            'Y': '-.--', 'Z': '--..', '0': '-----', '1': '.----', '2': '..---',
+            '3': '...--', '4': '....-', '5': '.....', '6': '-....', '7': '--...',
+            '8': '---..', '9': '----.', ' ': '/'
+        };
+
+        // Sudut rotasi lengan Semaphore [leftArmDeg (viewer right), rightArmDeg (viewer left)]
+        // 0 deg = bawah lurus
+        const SEMAPHORE_ANGLES = {
+            'A': [0, 45],   'B': [0, 90],   'C': [0, 135],  'D': [0, 180],
+            'E': [-135, 0], 'F': [-90, 0],  'G': [-45, 0],  'H': [-45, 90],
+            'I': [-135, 45],'J': [-90, 180],'K': [180, 45], 'L': [-135, 45],
+            'M': [-90, 45], 'N': [-45, 45], 'O': [-135, 90],'P': [180, 90],
+            'Q': [-135, 90],'R': [-90, 90], 'S': [-45, 90], 'T': [180, 135],
+            'U': [-135, 135],'V': [-45, 180],'W': [-90, -135],'X': [-45, -135],
+            'Y': [-90, 135],'Z': [-45, -90], ' ': [0, 0]
+        };
+
+        function toSandiAN(str) {
+            return str.toUpperCase().split('').map(c => {
+                const code = c.charCodeAt(0);
+                if (code >= 65 && code <= 90) {
+                    return String.fromCharCode(((code - 65 + 13) % 26) + 65);
+                }
+                return c;
+            }).join('');
+        }
+
+        function toSandiAZ(str) {
+            return str.toUpperCase().split('').map(c => {
+                const code = c.charCodeAt(0);
+                if (code >= 65 && code <= 90) {
+                    return String.fromCharCode(90 - (code - 65));
+                }
+                return c;
+            }).join('');
+        }
+
+        function toMorse(str) {
+            return str.toUpperCase().split('').map(c => MORSE_MAP[c] || c).join(' ');
+        }
+
+        // Konversi Sandi Kimia sederhana berbasis rumus molekul dari Morse (Titik = H / Vokal, Strip = O / Konsonan)
+        function toSandiKimia(str) {
+            const words = str.toUpperCase().trim().split(/\s+/);
+            return words.map(word => {
+                return word.split('').map(c => {
+                    const m = MORSE_MAP[c];
+                    if (!m || m === '/') return '';
+                    return m.replace(/\./g, 'H').replace(/-/g, 'O');
+                }).filter(Boolean).join(' + ');
+            }).join('  |  ');
+        }
+
+        function setSemaphorePose(char) {
+            const upper = (char || ' ').toUpperCase();
+            const angles = SEMAPHORE_ANGLES[upper] || [0, 0];
+            document.getElementById('arm-left').style.transform = `rotate(${angles[0]}deg)`;
+            document.getElementById('arm-right').style.transform = `rotate(${angles[1]}deg)`;
+            document.getElementById('sem-char').textContent = upper === ' ' ? 'SPASI' : upper;
+        }
+
+        const inputEl = document.getElementById('scout-input');
+        function updateOutputs() {
+            const val = inputEl.value;
+            document.getElementById('out-an').textContent = toSandiAN(val) || '-';
+            document.getElementById('out-az').textContent = toSandiAZ(val) || '-';
+            document.getElementById('out-morse').textContent = toMorse(val) || '-';
+            document.getElementById('out-kimia').textContent = toSandiKimia(val) || '-';
+
+            const firstChar = val.trim().charAt(0) || 'P';
+            setSemaphorePose(firstChar);
+        }
+
+        inputEl.addEventListener('input', updateOutputs);
+
+        // Animasi Semaphore berurutan
+        let animTimer = null;
+        document.getElementById('play-sem-btn').addEventListener('click', () => {
+            if (animTimer) clearInterval(animTimer);
+            const text = (inputEl.value || 'PRAMUKA').toUpperCase();
+            let idx = 0;
+            const btn = document.getElementById('play-sem-btn');
+            btn.textContent = 'Memperagakan...';
+            btn.disabled = true;
+
+            setSemaphorePose(text[0]);
+            animTimer = setInterval(() => {
+                idx++;
+                if (idx >= text.length) {
+                    clearInterval(animTimer);
+                    btn.textContent = 'Putar Animasi Kata';
+                    btn.disabled = false;
+                    return;
+                }
+                setSemaphorePose(text[idx]);
+            }, 650);
+        });
+
+        // Init awal
+        updateOutputs();
+        setSemaphorePose('P');
+    </script>
+</body>
+</html>
